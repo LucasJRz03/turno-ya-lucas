@@ -75,5 +75,5 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 # Autenticación
 LOGIN_URL = "/accounts/login/"
-LOGIN_REDIRECT_URL = "/"
+LOGIN_REDIRECT_URL = "app/home"
 LOGOUT_REDIRECT_URL = "/accounts/login/"
