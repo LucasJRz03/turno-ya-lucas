@@ -178,8 +178,14 @@ class Medico(models.Model):
         return self.franjas.filter(
             dia_semana=dia,
             hora_inicio__lte=hora,
-            hora_fin__gte=hora,
+            hora_fin__gt=hora,
         ).exists()
+
+    def atiende_obra_social(self, obra_social) -> bool:
+        """Indica si el médico atiende por la obra social dada."""
+        if obra_social is None:
+            return False
+        return self.obras_sociales.filter(pk=obra_social.pk).exists()
 
     @classmethod
     def validate(cls, nombre, apellido, matricula, especialidad):
@@ -209,13 +215,13 @@ class Medico(models.Model):
         errors = cls.validate(nombre, apellido, matricula, especialidad)
         if matricula and cls.objects.filter(matricula__iexact=str(matricula).strip()).exists():
             errors.append("Ya existe un médico registrado con esa matricula.")
-        if usuario and cls.objects.filter(suario=usuario).exists():
+        if usuario and cls.objects.filter(usuario=usuario).exists():
             errors.append("Este usuario y tiene un perfil de médico asignado.")
 
         if errors:
             return None, errors
 
-        instancia = cls.objetcs.create(
+        instancia = cls.objects.create(
             usuario=usuario,
             nombre=str(nombre).strip(),
             apellido=str(apellido).strip(),
