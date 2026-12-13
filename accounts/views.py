@@ -91,6 +91,8 @@ class EditarPerfilView(LoginRequiredMixin, FormView):
     success_url = reverse_lazy("accounts:perfil")
 
     def dispatch(self, request, *args, **kwargs):
+        if not request.user.is_authenticated:
+            return self.handle_no_permission()
         if not hasattr(request.user, "paciente"):
             messages.warning(request, "Tu usuario no posee un perfil de paciente editable.")
             return redirect("accounts:perfil")
@@ -131,6 +133,8 @@ class SolicitarMedicoView(LoginRequiredMixin, CreateView):
     success_url = reverse_lazy("accounts:perfil")
 
     def dispatch(self, request, *args, **kwargs):
+        if not request.user.is_authenticated:
+            return self.handle_no_permission()
         if hasattr(request.user, "medico"):
             messages.info(request, "Ya contás con un perfil médico activo.")
             return redirect("accounts:perfil")

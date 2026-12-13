@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}Mi Perfil{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+    <div class="col-lg-6">
+        <div class="card shadow-sm border-0 h-100">
+            <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                <h5 class="mb-0 fw-bold"><i class="bi bi-person-vcard me-2 text-primary"></i>Datos de Usuario</h5>
+                {% if paciente %}
+                    <a href="{% url 'accounts:editar_perfil' %}" class="btn btn-sm btn-outline-primary">
+                        <i class="bi bi-pencil me-1"></i>Editar Perfil
+                    </a>
+                {% endif %}
+            </div>
+            <div class="card-body">
+                <p><strong>Usuario:</strong> {{ user.username }}</p>
+                <p><strong>Email:</strong> {{ user.email|default:"-" }}</p>
+
+                {% if paciente %}
+                    <hr>
+                    <h6 class="text-muted text-uppercase small fw-bold">Perfil Paciente</h6>
+                    <p class="mb-1"><strong>Nombre completo:</strong> {{ paciente.nombre_completo }}</p>
+                    <p class="mb-1"><strong>DNI:</strong> {{ paciente.dni }}</p>
+                    <p class="mb-1"><strong>Teléfono:</strong> {{ paciente.telefono|default:"No informado" }}</p>
+                    <p class="mb-0"><strong>Obra Social:</strong> {{ paciente.obra_social|default:"Particular" }}</p>
+                {% endif %}
+
+                {% if medico %}
+                    <hr>
+                    <h6 class="text-success text-uppercase small fw-bold">Perfil Médico Activo</h6>
+                    <p class="mb-1"><strong>Profesional:</strong> {{ medico.nombre_completo }}</p>
+                    <p class="mb-1"><strong>Matrícula:</strong> {{ medico.matricula }}</p>
+                    <p class="mb-0"><strong>Especialidad:</strong> {{ medico.especialidad.nombre }}</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-6">
+        <div class="card shadow-sm border-0 h-100">
+            <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                <h5 class="mb-0 fw-bold"><i class="bi bi-award me-2 text-primary"></i>Postulación Profesional</h5>
+                {% if not medico and not tiene_solicitud_pendiente %}
+                    <a href="{% url 'accounts:solicitar_medico' %}" class="btn btn-sm btn-primary">
+                        Solicitar perfil Médico
+                    </a>
+                {% endif %}
+            </div>
+            <div class="card-body">
+                {% if medico %}
+                    <div class="alert alert-success mb-0">
+                        Tu cuenta ya está habilitada para atender pacientes y gestionar agendas médicas.
+                    </div>
+                {% elif solicitudes %}
+                    <p class="small text-muted">Historial de solicitudes enviadas:</p>
+                    <ul class="list-group">
+                        {% for sol in solicitudes %}
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                <div>
+                                    <strong>{{ sol.especialidad.nombre }}</strong> — Mat. {{ sol.matricula }}
+                                    <div class="small text-muted">{{ sol.fecha_solicitud|date:"d/m/Y H:i" }}</div>
+                                </div>
+                                <span class="badge {% if sol.estado == 'aprobada' %}bg-success{% elif sol.estado == 'rechazada' %}bg-danger{% else %}bg-warning text-dark{% endif %}">
+                                    {{ sol.get_estado_display }}
+                                </span>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <p class="text-muted mb-0">
+                        ¿Sos profesional de la salud? Podés solicitar la habilitación de tu perfil médico enviando tu matrícula para revisión del administrador.
+                    </p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Notificaciones y Recordatorios{% endblock %}
+
+{% block content %}
+<h2 class="fw-bold mb-4">Mis Notificaciones y Recordatorios</h2>
+
+<div class="list-group shadow-sm">
+    {% for rec in recordatorios %}
+        <div class="list-group-item {% if not rec.leido %}list-group-item-warning{% endif %} d-flex justify-content-between align-items-start gap-3">
+            <div>
+                <div class="d-flex align-items-center gap-2 mb-1">
+                    <span class="badge bg-primary">{{ rec.get_tipo_display }}</span>
+                    <strong>{{ rec.asunto }}</strong>
+                    <small class="text-muted">{{ rec.fecha_envio|date:"d/m/Y H:i" }}</small>
+                </div>
+                <p class="mb-1">{{ rec.mensaje }}</p>
+            </div>
+            {% if not rec.leido %}
+                <form method="post" action="{% url 'app:recordatorio_leido' rec.pk %}">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-sm btn-outline-dark text-nowrap">Marcar leído</button>
+                </form>
+            {% else %}
+                <span class="badge bg-secondary">Leído</span>
+            {% endif %}
+        </div>
+    {% empty %}
+        <div class="list-group-item text-center text-muted py-4">No tenés notificaciones pendientes.</div>
+    {% endfor %}
+</div>
+{% endblock %}

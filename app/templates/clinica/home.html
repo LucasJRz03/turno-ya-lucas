@@ -3,15 +3,103 @@
 {% block title %}Inicio — TurnoYa{% endblock %}
 
 {% block content %}
-<div class="row mb-4">
-  <div class="col">
-    <h1 class="h3">Panel de inicio</h1>
-    <p class="text-muted">Bienvenido al sistema de gestión de turnos médicos.</p>
-  </div>
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="fw-bold mb-0">Panel Principal</h2>
+        <p class="text-muted mb-0">Bienvenido/a, <strong>{{ user.first_name|default:user.username }}</strong></p>
+    </div>
+    <div class="d-flex gap-2">
+        {% if user.paciente %}
+            <a href="{% url 'app:nuevo_turno' %}" class="btn btn-primary">
+                <i class="bi bi-calendar-plus me-1"></i>Solicitar Turno
+            </a>
+        {% endif %}
+        <a href="{% url 'app:recordatorios' %}" class="btn btn-outline-secondary position-relative">
+            <i class="bi bi-bell me-1"></i>Notificaciones
+            {% if recordatorios_no_leidos > 0 %}
+                <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                    {{ recordatorios_no_leidos }}
+                </span>
+            {% endif %}
+        </a>
+    </div>
 </div>
 
-<!-- TODO: reemplazar con estadísticas reales del contexto -->
-<div class="row g-3">
+<div class="row g-3 mb-4">
+    <div class="col-sm-6 col-lg-3">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+                <div class="text-muted small text-uppercase fw-bold">Turnos Hoy</div>
+                <div class="display-6 fw-bold text-primary my-1">{{ turnos_hoy }}</div>
+                <div class="small text-muted">Activos en agenda</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+                <div class="text-muted small text-uppercase fw-bold">Pendientes</div>
+                <div class="display-6 fw-bold text-warning my-1">{{ turnos_pendientes_count }}</div>
+                <div class="small text-muted">Por confirmar</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+                <div class="text-muted small text-uppercase fw-bold">Médicos</div>
+                <div class="display-6 fw-bold text-success my-1">{{ total_medicos }}</div>
+                <div class="small text-muted">En {{ total_especialidades }} especialidades</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+                <div class="text-muted small text-uppercase fw-bold">Pacientes</div>
+                <div class="display-6 fw-bold text-info my-1">{{ total_pacientes }}</div>
+                <div class="small text-muted">Registrados en la clínica</div>
+            </div>
+        </div>
+    </div>
+</div>
 
+<div class="card border-0 shadow-sm">
+    <div class="card-header bg-white d-flex justify-content-between align-items-center">
+        <h5 class="mb-0 fw-bold">Próximos Turnos</h5>
+        <a href="{% url 'app:lista_turnos' %}" class="btn btn-sm btn-outline-primary">Ver todos</a>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>Fecha y Hora</th>
+                    <th>Médico</th>
+                    <th>Paciente</th>
+                    <th>Motivo</th>
+                    <th>Estado</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for turno in proximos_turnos %}
+                    <tr>
+                        <td class="fw-semibold">{{ turno.fecha_hora|date:"d/m/Y H:i" }}</td>
+                        <td>{{ turno.medico.nombre_completo }}</td>
+                        <td>{{ turno.paciente.nombre_completo }}</td>
+                        <td>{{ turno.motivo|truncatechars:45 }}</td>
+                        <td>
+                            <span class="badge {% if turno.estado == 'confirmado' %}bg-success{% elif turno.estado == 'cancelado' %}bg-danger{% else %}bg-warning text-dark{% endif %}">
+                                {{ turno.get_estado_display }}
+                            </span>
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="5" class="text-center text-muted py-4">No hay turnos próximos agendados.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
 </div>
 {% endblock %}
