@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Pacientes{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="fw-bold mb-0">Listado de Pacientes</h2>
+</div>
+
+<div class="card border-0 shadow-sm mb-3">
+    <div class="card-body">
+        <form method="get" class="d-flex gap-2">
+            <input type="text" name="q" value="{{ busqueda }}" class="form-control" placeholder="Buscar por nombre, apellido o DNI...">
+            <button type="submit" class="btn btn-primary">Buscar</button>
+            <a href="{% url 'app:lista_pacientes' %}" class="btn btn-outline-secondary">Limpiar</a>
+        </form>
+    </div>
+</div>
+
+<div class="card border-0 shadow-sm">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>Paciente</th>
+                    <th>DNI</th>
+                    <th>Obra Social</th>
+                    <th>Contacto</th>
+                    <th>Turnos</th>
+                    <th class="text-end">Historial</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for pac in pacientes %}
+                    <tr>
+                        <td class="fw-semibold">{{ pac.nombre_completo }}</td>
+                        <td>{{ pac.dni }}</td>
+                        <td>{{ pac.obra_social|default:"Particular" }}</td>
+                        <td>{{ pac.email }}<br><small class="text-muted">{{ pac.telefono }}</small></td>
+                        <td><span class="badge bg-secondary">{{ pac.total_turnos }}</span></td>
+                        <td class="text-end">
+                            <a href="{% url 'app:historial_paciente' pac.pk %}" class="btn btn-sm btn-outline-primary">
+                                <i class="bi bi-file-medical me-1"></i>Ver historial
+                            </a>
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="6" class="text-center text-muted py-4">No se encontraron pacientes.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
