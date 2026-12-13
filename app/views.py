@@ -36,7 +36,7 @@ class MedicoRequiredMixin(LoginRequiredMixin, UserPassesTestMixin):
 
 class PacienteRequiredMixin(LoginRequiredMixin, UserPassesTestMixin):
     def test_func(self):
-        return hasattr(self.request.user, "paciente")
+        return hasattr(self.request.user, "paciente") and not hasattr(self.request.user, "medico")
 
     def handle_no_permission(self):
         if self.request.user.is_authenticated:

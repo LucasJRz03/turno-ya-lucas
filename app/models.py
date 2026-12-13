@@ -795,6 +795,9 @@ class Turno(models.Model):
 
         # Solo exigimos fecha futura si se está modificando la fecha/hora del turno
         cambio_fecha = "fecha_hora" in kwargs and kwargs["fecha_hora"] != self.fecha_hora
+        cambio_medico = "medico" in kwargs and kwargs["medico"] != self.medico
+        reactivando = self.estado == self.Estado.CANCELADO and estado != self.Estado.CANCELADO
+
         errors = self.validate(
             medico, paciente, fecha_hora, motivo, estado=estado, validar_futuro=cambio_fecha
         )

@@ -24,6 +24,14 @@ class UsuarioLoginView(LoginView):
     authentication_form = LoginBootstrapForm
     redirect_authenticated_user = True
 
+    def get_success_url(self):
+        redirect_to = self.get_redirect_url()
+        if redirect_to:
+            return redirect_to
+        if self.request.user.is_staff or self.request.user.is_superuser:
+            return reverse_lazy("admin:index")
+        return reverse_lazy("app:home")
+
 
 class UsuarioLogoutView(LogoutView):
     next_page = reverse_lazy("accounts:login")

@@ -62,7 +62,7 @@
                     <a href="{% url 'app:detalle_medico' medico.pk %}" class="btn btn-sm btn-outline-primary">
                         Ver detalle
                     </a>
-                    {% if user.paciente %}
+                    {% if user.paciente and not user.medico %}
                       <a href="{% url 'app:nuevo_turno' %}?medico={{ medico.pk }}" class="btn btn-sm btn-primary">
                         Sacar turno
                       </a>

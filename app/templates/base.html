@@ -37,7 +37,7 @@
                         </a>
                     </li>
 
-                    {% if user.paciente %}
+                    {% if user.paciente and not user.medico %}
                         <li class="nav-item">
                             <a class="nav-link" href="{% url 'app:nuevo_turno' %}">
                                 <i class="bi bi-plus-circle me-1"></i>Sacar Turno
