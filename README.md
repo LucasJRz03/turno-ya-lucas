@@ -170,22 +170,25 @@ turno-ya/
 ## 🖼️ Capturas
 
 ### Inicio
-![Pantalla de inicio](docs/screenshots/)
+![Pantalla de inicio](docs/screenshots/inicio-vista-admin.png)
 
 ### Inicio (vista medico/paciente)
-![Pantalla de inicio](docs/screenshots/)
+- Vista médico:
+![Pantalla de inicio vista médico](docs/screenshots/inicio-vista-medico.png)
+- Vista paciente:
+![Pantalla de inicio vista paciente](docs/screenshots/inicio-vista-paciente.png)
 
 ### Lista de turnos
-![Lista de turnos](docs/screenshots/)
+![Lista de turnos](docs/screenshots/turnos.png)
 
 ### Panel de administración
-![Admin](docs/screenshots/)
+![Admin](docs/screenshots/panel-admin.png)
 
 ### Login
-![Login](docs/screenshots/)
+![Login](docs/screenshots/login.png)
 
 ### Registro
-![Registrarse](docs/screenshots/)
+![Registrarse](docs/screenshots/registro.png)
 
 ---
 
