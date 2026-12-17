@@ -173,8 +173,9 @@ class Medico(models.Model):
         """Verifica si el médico tiene una franj horaria activa para ese día y hora. Si el médico aún no configuró franjas, se permite operar (compatibilidad)."""
         if not self.franjas.exists():
             return True
-        dia = fecha_hora.weekday()
-        hora = fecha_hora.time()
+        fecha_local = timezone.localtime(fecha_hora) if timezone.is_aware(fecha_hora) else fecha_hora
+        dia = fecha_local.weekday()
+        hora = fecha_local.time()
         return self.franjas.filter(
             dia_semana=dia,
             hora_inicio__lte=hora,
@@ -778,7 +779,7 @@ class Turno(models.Model):
                 tipo=Recordatorio.Tipo.RECORDATORIO,
                 asunto="Nuevo turno solicitado",
                 mensaje=(
-                    f"Solicitaste un turno con Dr./Dra. {medico.nombre_completo()} "
+                    f"Solicitaste un con Dr./Dra. {medico.nombre_completo()} "
                     f"({medico.especialidad.nombre}) para el "
                     f"{timezone.localtime(fecha_hora).strftime('%d/%m/%Y %H:%M')}."
                 ),
@@ -802,7 +803,7 @@ class Turno(models.Model):
             medico, paciente, fecha_hora, motivo, estado=estado, validar_futuro=cambio_fecha
         )
 
-        if medico and fecha_hora and estado != self.Estado.CANCELADO:
+        if (cambio_fecha or cambio_medico or reactivando) and medico and fecha_hora and estado != self.Estado.CANCELADO:
             if medico.esta_ausente_en(fecha_hora):
                 errors.append("El médico se encuentra ausente en la fecha seleccionada.")
             if not medico.atiende_en_franja(fecha_hora):

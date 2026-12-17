@@ -219,6 +219,10 @@ class ListaTurnoView(LoginRequiredMixin, ListView):
         return ctx
 
 class CancelarTurnoView(LoginRequiredMixin, View):
+    def get(self, request, *args, **kwargs):
+        messages.info(request, "Usá el botón correspondiente en la lista de turnos para realizar esta acción.")
+        return redirect("app:lista_turnos")
+
     def post(self, request, pk):
         turno = get_object_or_404(Turno, pk=pk)
         user = request.user
@@ -236,6 +240,10 @@ class CancelarTurnoView(LoginRequiredMixin, View):
         return redirect("app:lista_turnos")
 
 class TurnoConfirmarView(LoginRequiredMixin, View):
+    def get(self, request, *args, **kwargs):
+        messages.info(request, "Usá el botón correspondiente en la lista de turnos para realizar esta acción.")
+        return redirect("app:lista_turnos")
+    
     def post(self, request, pk):
         turno = get_object_or_404(Turno, pk=pk)
         user = request.user
