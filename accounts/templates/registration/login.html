@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load static %}
 {% block title %}Iniciar Sesión{% endblock %}
 
 {% block content %}
@@ -7,7 +8,7 @@
         <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
             <div class="row g-0">
                 <!-- Panel lateral institucional (visible en escritorio) -->
-                <div class="col-md-5 d-none d-md-flex flex-column justify-content-between text-white p-4 p-lg-5" style="background: linear-gradient(143deg, #346bf8 10%, #0361ee 100%);">
+                <div class="col-md-5 d-none d-md-flex flex-column justify-content-between text-white p-4 p-lg-5" style="background: linear-gradient(143deg, rgba(13, 110, 253, 0.85) 10%, rgba(8, 66, 152, 0.90) 100%), url('{% static "img/fondo-clinica.png" %}') center/cover no-repeat;">
                     <div>
                         <h3 class="card-title text-center fw-bold mb-3">
                             <i class="bi bi-hospital me-1"></i> TurnoYa

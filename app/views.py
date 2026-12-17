@@ -69,36 +69,41 @@ class HomeView(LoginRequiredMixin, TemplateView):
         ctx["total_medicos"] = Medico.objects.count()
         ctx["total_pacientes"] = Paciente.objects.count()
         ctx["total_especialidades"] = Especialidad.objects.count()
-        ctx["turnos_hoy"] = (
-            Turno.objects.filter(fecha_hora__date=hoy)
-            .exclude(estado=Turno.Estado.CANCELADO)
-            .count()
-        )
-        ctx["turnos_pendientes_count"] = Turno.objects.filter(
-            estado__in=[Turno.Estado.PENDIENTE, Turno.Estado.REPROGRAMADO_PENDIENTE]
-        ).count()
         ctx["recordatorios_no_leidos"] = Recordatorio.objects.filter(
             usuario=user, leido=False
         ).count()
 
-        if hasattr(user, "medico"):
+        if hasattr(user, "medico") and not user.is_staff:
+            turnos_base = Turno.objects.filter(medico=user.medico)
             ctx["proximos_turnos"] = (
-                Turno.objects.filter(medico=user.medico, fecha_hora__gte=timezone.now())
+                turnos_base.filter(fecha_hora__gte=timezone.now())
                 .exclude(estado=Turno.Estado.CANCELADO)
                 .select_related("paciente", "paciente__obra_social")[:5]
             )
-        elif hasattr(user, "paciente"):
+        elif hasattr(user, "paciente") and not user.is_staff:
+            turnos_base = Turno.objects.filter(paciente=user.paciente)
             ctx["proximos_turnos"] = (
-                Turno.objects.filter(paciente=user.paciente, fecha_hora__gte=timezone.now())
+                turnos_base.filter(fecha_hora__gte=timezone.now())
                 .exclude(estado=Turno.Estado.CANCELADO)
                 .select_related("medico", "medico__especialidad")[:5]
             )
         else:
+            turnos_base = Turno.objects.all()
             ctx["proximos_turnos"] = (
-                Turno.objects.filter(fecha_hora__gte=timezone.now())
+                turnos_base.filter(fecha_hora__gte=timezone.now())
                 .exclude(estado=Turno.Estado.CANCELADO)
                 .select_related("medico", "paciente")[:5]
             )
+            
+        ctx["turnos_hoy"] = (
+            turnos_base.filter(fecha_hora__date=hoy)
+            .exclude(estado=Turno.Estado.CANCELADO)
+            .count()
+        )
+        ctx["turnos_pendientes_count"] = turnos_base.filter(
+            estado__in=[Turno.Estado.PENDIENTE, Turno.Estado.REPROGRAMADO_PENDIENTE]
+        ).count()
+        
         return ctx
 
 class ListaMedicosView(LoginRequiredMixin, ListView):
@@ -214,6 +219,10 @@ class ListaTurnoView(LoginRequiredMixin, ListView):
         return ctx
 
 class CancelarTurnoView(LoginRequiredMixin, View):
+    def get(self, request, *args, **kwargs):
+        messages.info(request, "Usá el botón correspondiente en la lista de turnos para realizar esta acción.")
+        return redirect("app:lista_turnos")
+
     def post(self, request, pk):
         turno = get_object_or_404(Turno, pk=pk)
         user = request.user
@@ -231,6 +240,10 @@ class CancelarTurnoView(LoginRequiredMixin, View):
         return redirect("app:lista_turnos")
 
 class TurnoConfirmarView(LoginRequiredMixin, View):
+    def get(self, request, *args, **kwargs):
+        messages.info(request, "Usá el botón correspondiente en la lista de turnos para realizar esta acción.")
+        return redirect("app:lista_turnos")
+    
     def post(self, request, pk):
         turno = get_object_or_404(Turno, pk=pk)
         user = request.user

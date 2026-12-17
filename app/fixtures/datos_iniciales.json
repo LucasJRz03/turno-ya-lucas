@@ -4,7 +4,22 @@
     "pk": 1,
     "fields": {
       "name": "Pacientes",
-      "permissions": []
+      "permissions": [
+        ["add_solicitudmedico", "accounts", "solicitudmedico"],
+        ["view_solicitudmedico", "accounts", "solicitudmedico"],
+        ["view_ausencia", "app", "ausencia"],
+        ["view_especialidad", "app", "especialidad"],
+        ["view_franjahoraria", "app", "franjahoraria"],
+        ["view_medico", "app", "medico"],
+        ["view_obrasocial", "app", "obrasocial"],
+        ["change_paciente", "app", "paciente"],
+        ["view_paciente", "app", "paciente"],
+        ["change_recordatorio", "app", "recordatorio"],
+        ["view_recordatorio", "app", "recordatorio"],
+        ["add_turno", "app", "turno"],
+        ["change_turno", "app", "turno"],
+        ["view_turno", "app", "turno"]
+      ]
     }
   },
   {
@@ -12,7 +27,25 @@
     "pk": 2,
     "fields": {
       "name": "Medicos",
-      "permissions": []
+      "permissions": [
+        ["add_ausencia", "app", "ausencia"],
+        ["change_ausencia", "app", "ausencia"],
+        ["delete_ausencia", "app", "ausencia"],
+        ["view_ausencia", "app", "ausencia"],
+        ["view_especialidad", "app", "especialidad"],
+        ["add_franjahoraria", "app", "franjahoraria"],
+        ["change_franjahoraria", "app", "franjahoraria"],
+        ["delete_franjahoraria", "app", "franjahoraria"],
+        ["view_franjahoraria", "app", "franjahoraria"],
+        ["change_medico", "app", "medico"],
+        ["view_medico", "app", "medico"],
+        ["view_obrasocial", "app", "obrasocial"],
+        ["view_paciente", "app", "paciente"],
+        ["change_recordatorio", "app", "recordatorio"],
+        ["view_recordatorio", "app", "recordatorio"],
+        ["change_turno", "app", "turno"],
+        ["view_turno", "app", "turno"]
+      ]
     }
   },
   {
@@ -20,7 +53,76 @@
     "pk": 3,
     "fields": {
       "name": "Administradores",
-      "permissions": []
+      "permissions": [
+        ["add_solicitudmedico", "accounts", "solicitudmedico"],
+        ["change_solicitudmedico", "accounts", "solicitudmedico"],
+        ["delete_solicitudmedico", "accounts", "solicitudmedico"],
+        ["view_solicitudmedico", "accounts", "solicitudmedico"],
+        ["add_ausencia", "app", "ausencia"],
+        ["change_ausencia", "app", "ausencia"],
+        ["delete_ausencia", "app", "ausencia"],
+        ["view_ausencia", "app", "ausencia"],
+        ["add_especialidad", "app", "especialidad"],
+        ["change_especialidad", "app", "especialidad"],
+        ["delete_especialidad", "app", "especialidad"],
+        ["view_especialidad", "app", "especialidad"],
+        ["add_franjahoraria", "app", "franjahoraria"],
+        ["change_franjahoraria", "app", "franjahoraria"],
+        ["delete_franjahoraria", "app", "franjahoraria"],
+        ["view_franjahoraria", "app", "franjahoraria"],
+        ["add_medico", "app", "medico"],
+        ["change_medico", "app", "medico"],
+        ["delete_medico", "app", "medico"],
+        ["view_medico", "app", "medico"],
+        ["add_obrasocial", "app", "obrasocial"],
+        ["change_obrasocial", "app", "obrasocial"],
+        ["delete_obrasocial", "app", "obrasocial"],
+        ["view_obrasocial", "app", "obrasocial"],
+        ["add_paciente", "app", "paciente"],
+        ["change_paciente", "app", "paciente"],
+        ["delete_paciente", "app", "paciente"],
+        ["view_paciente", "app", "paciente"],
+        ["add_recordatorio", "app", "recordatorio"],
+        ["change_recordatorio", "app", "recordatorio"],
+        ["delete_recordatorio", "app", "recordatorio"],
+        ["view_recordatorio", "app", "recordatorio"],
+        ["add_turno", "app", "turno"],
+        ["change_turno", "app", "turno"],
+        ["delete_turno", "app", "turno"],
+        ["view_turno", "app", "turno"]
+      ]
+    }
+  },
+  {
+    "model": "auth.group",
+    "pk": 4,
+    "fields": {
+      "name": "Paciente-Pro",
+      "permissions": [
+        ["add_solicitudmedico", "accounts", "solicitudmedico"],
+        ["change_solicitudmedico", "accounts", "solicitudmedico"],
+        ["view_solicitudmedico", "accounts", "solicitudmedico"],
+        ["add_ausencia", "app", "ausencia"],
+        ["change_ausencia", "app", "ausencia"],
+        ["view_ausencia", "app", "ausencia"],
+        ["view_especialidad", "app", "especialidad"],
+        ["add_franjahoraria", "app", "franjahoraria"],
+        ["change_franjahoraria", "app", "franjahoraria"],
+        ["view_franjahoraria", "app", "franjahoraria"],
+        ["add_medico", "app", "medico"],
+        ["change_medico", "app", "medico"],
+        ["view_medico", "app", "medico"],
+        ["view_obrasocial", "app", "obrasocial"],
+        ["add_paciente", "app", "paciente"],
+        ["change_paciente", "app", "paciente"],
+        ["view_paciente", "app", "paciente"],
+        ["add_recordatorio", "app", "recordatorio"],
+        ["change_recordatorio", "app", "recordatorio"],
+        ["view_recordatorio", "app", "recordatorio"],
+        ["add_turno", "app", "turno"],
+        ["change_turno", "app", "turno"],
+        ["view_turno", "app", "turno"]
+      ]
     }
   },
   {
@@ -333,12 +435,62 @@
   },
   {
     "model": "app.franjahoraria",
+    "pk": 1,
+    "fields": {
+      "medico": 1,
+      "dia_semana": 0,
+      "hora_inicio": "09:00:00",
+      "hora_fin": "13:00:00"
+    }
+  },
+  {
+    "model": "app.franjahoraria",
+    "pk": 2,
+    "fields": {
+      "medico": 1,
+      "dia_semana": 2,
+      "hora_inicio": "14:00:00",
+      "hora_fin": "18:00:00"
+    }
+  },
+  {
+    "model": "app.franjahoraria",
+    "pk": 3,
+    "fields": {
+      "medico": 1,
+      "dia_semana": 3,
+      "hora_inicio": "15:00:00",
+      "hora_fin": "19:00:00"
+    }
+  },
+  {
+    "model": "app.franjahoraria",
     "pk": 4,
+    "fields": {
+      "medico": 2,
+      "dia_semana": 1,
+      "hora_inicio": "08:30:00",
+      "hora_fin": "12:30:00"
+    }
+  },
+  {
+    "model": "app.franjahoraria",
+    "pk": 5,
+    "fields": {
+      "medico": 2,
+      "dia_semana": 4,
+      "hora_inicio": "14:00:00",
+      "hora_fin": "18:00:00"
+    }
+  },
+  {
+    "model": "app.franjahoraria",
+    "pk": 6,
     "fields": {
       "medico": 4,
       "dia_semana": 3,
       "hora_inicio": "10:00:00",
-      "hora_fin": "16:00:00"
+      "hora_fin": "18:00:00"
     }
   },
   {
@@ -347,8 +499,8 @@
     "fields": {
       "medico": 2,
       "motivo": "Congreso Nacional de Pediatría",
-      "fecha_inicio": "2026-12-22",
-      "fecha_fin": "2026-12-23"
+      "fecha_inicio": "2026-12-28",
+      "fecha_fin": "2026-12-29"
     }
   },
   {
@@ -357,10 +509,10 @@
     "fields": {
       "medico": 1,
       "paciente": 1,
-      "fecha_hora": "2026-12-14T12:30:00Z",
+      "fecha_hora": "2026-12-17T19:00:00Z",
       "motivo": "Control cardiológico anual y electrocardiograma",
       "estado": "confirmado",
-      "observaciones": "Presión arterial 120/80 mmHg. Sin alteraciones clínicas. Próximo control en 6 meses.",
+      "observaciones": "Presión arterial 120/80 mmHg. Electrocardiograma normal. Control en 6 meses.",
       "creado_por": 4
     }
   },
@@ -370,7 +522,7 @@
     "fields": {
       "medico": 1,
       "paciente": 2,
-      "fecha_hora": "2026-12-16T17:30:00Z",
+      "fecha_hora": "2026-12-17T20:00:00Z",
       "motivo": "Evaluación de apto físico deportivo",
       "estado": "pendiente",
       "observaciones": "",
@@ -381,23 +533,36 @@
     "model": "app.turno",
     "pk": 3,
     "fields": {
-      "medico": 2,
-      "paciente": 3,
-      "fecha_hora": "2026-12-15T12:00:00Z",
-      "motivo": "Consulta pediátrica de control",
+      "medico": 1,
+      "paciente": 1,
+      "fecha_hora": "2026-12-21T13:00:00Z",
+      "motivo": "Lectura de ergometría y laboratorio",
       "estado": "confirmado",
-      "observaciones": "Calendario de vacunación completo al día.",
-      "creado_por": 6
+      "observaciones": "",
+      "creado_por": 4
     }
   },
   {
     "model": "app.turno",
     "pk": 4,
     "fields": {
+      "medico": 2,
+      "paciente": 3,
+      "fecha_hora": "2026-12-18T18:00:00Z",
+      "motivo": "Consulta pediátrica de control",
+      "estado": "pendiente",
+      "observaciones": "Calendario de vacunación completo al día.",
+      "creado_por": 6
+    }
+  },
+  {
+    "model": "app.turno",
+    "pk": 5,
+    "fields": {
       "medico": 4,
       "paciente": 4,
-      "fecha_hora": "2026-12-17T14:00:00Z",
-      "motivo": "Chequeo clínico general y solicitud de laboratorio",
+      "fecha_hora": "2026-12-24T14:00:00Z",
+      "motivo": "Chequeo clínico general y solicitud de análisis",
       "estado": "cancelado",
       "observaciones": "",
       "creado_por": 7
@@ -409,10 +574,10 @@
     "fields": {
       "usuario": 4,
       "turno": 1,
-      "fecha_envio": "2026-12-12T14:00:00Z",
+      "fecha_envio": "2026-12-16T14:00:00Z",
       "tipo": "confirmacion",
       "asunto": "Turno confirmado",
-      "mensaje": "Su turno con el Dr./Dra. Juan Pérez para el 14/12/2026 09:30 ha sido confirmado.",
+      "mensaje": "Su turno con el Dr./Dra. Juan Pérez para el 17/12/2026 16:00 ha sido confirmado.",
       "leido": false
     }
   },
@@ -422,11 +587,24 @@
     "fields": {
       "usuario": 5,
       "turno": 2,
-      "fecha_envio": "2026-12-12T15:00:00Z",
+      "fecha_envio": "2026-12-16T15:00:00Z",
       "tipo": "recordatorio",
       "asunto": "Nuevo turno solicitado",
-      "mensaje": "Solicitaste un turno con Dr./Dra. Juan Pérez (Cardiología) para el 16/12/2026 14:30.",
+      "mensaje": "Solicitaste un turno con Dr./Dra. Juan Pérez (Cardiología) para el 17/12/2026 17:00.",
       "leido": false
+    }
+  },
+  {
+    "model": "accounts.solicitudmedico",
+    "pk": 1,
+    "fields": {
+      "usuario": 6,
+      "nombre": "Carlos",
+      "apellido": "Ruiz",
+      "matricula": "MP-2045",
+      "especialidad": 3,
+      "estado": "pendiente",
+      "fecha_solicitud": "2026-12-16T16:00:00Z"
     }
   }
 ]
